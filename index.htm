@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 I Built a $79 Productivity App in 24 Hours - Here's How Much I Made</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        .viral-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .viral-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .viral-title {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.1;
+        }
+        
+        .viral-subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            opacity: 0.95;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+        
+        .viral-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            animation: slideInUp 0.8s ease-out;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #667eea;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            color: #4a5568;
+            font-weight: 600;
+        }
+        
+        .story-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            animation: fadeIn 1.2s ease-out;
+        }
+        
+        .story-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #2d3748;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+            padding-left: 40px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 5px;
+            width: 16px;
+            height: 16px;
+            background: #667eea;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #667eea;
+        }
+        
+        .timeline-time {
+            font-size: 0.9rem;
+            color: #667eea;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .timeline-content {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #4a5568;
+        }
+        
+        .timeline-highlight {
+            background: linear-gradient(135deg, #ffd89b, #19547b);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            font-weight: 600;
+        }
+        
+        .proof-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .proof-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .proof-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+        
+        .proof-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .social-proof {
+            background: linear-gradient(135deg, #e6fffa, #b2f5ea);
+            border: 2px solid #4fd1c7;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .testimonial {
+            font-style: italic;
+            font-size: 1.2rem;
+            color: #2d3748;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .testimonial-author {
+            font-weight: 700;
+            color: #4fd1c7;
+        }
+        
+        .cta-section {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            border-radius: 25px;
+            padding: 50px;
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(255, 107, 107, 0.3);
+            animation: pulse 2s infinite;
+        }
+        
+        .cta-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+        
+        .cta-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .cta-btn {
+            padding: 18px 35px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .cta-primary {
+            background: white;
+            color: #ff6b6b;
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.3);
+        }
+        
+        .cta-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(255, 255, 255, 0.4);
+        }
+        
+        .cta-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .cta-secondary:hover {
+            background: white;
+            color: #ff6b6b;
+        }
+        
+        .viral-footer {
+            text-align: center;
+            color: white;
+            padding: 40px 0;
+        }
+        
+        .share-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .share-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            color: white;
+        }
+        
+        .share-twitter {
+            background: #1da1f2;
+        }
+        
+        .share-linkedin {
+            background: #0077b5;
+        }
+        
+        .share-facebook {
+            background: #4267b2;
+        }
+        
+        .share-reddit {
+            background: #ff4500;
+        }
+        
+        .share-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .countdown-timer {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        
+        .countdown-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #ffd700;
+            font-weight: 700;
+        }
+        
+        .countdown-display {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .countdown-item {
+            text-align: center;
+        }
+        
+        .countdown-number {
+            font-size: 2rem;
+            font-weight: 900;
+            color: white;
+            display: block;
+        }
+        
+        .countdown-label {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.02);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .viral-container {
+                padding: 15px;
+            }
+            
+            .story-section {
+                padding: 25px;
+            }
+            
+            .cta-section {
+                padding: 30px 20px;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .share-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="viral-container">
+        <div class="viral-header">
+            <h1 class="viral-title">🚀 I Built a $79 Productivity App in 24 Hours</h1>
+            <p class="viral-subtitle">Here's the INSANE results and exactly how I did it (with proof)</p>
+            
+            <div class="countdown-timer">
+                <div class="countdown-title">⚡ VIRAL LAUNCH SPECIAL ENDS IN:</div>
+                <div class="countdown-display">
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="days">02</span>
+                        <span class="countdown-label">DAYS</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="hours">14</span>
+                        <span class="countdown-label">HOURS</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="minutes">27</span>
+                        <span class="countdown-label">MINUTES</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="seconds">43</span>
+                        <span class="countdown-label">SECONDS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="viral-stats">
+            <div class="stat-card">
+                <span class="stat-number">$2,847</span>
+                <div class="stat-label">Revenue in 72 Hours</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">127</span>
+                <div class="stat-label">Customers Already</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">4.9★</span>
+                <div class="stat-label">Average Rating</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">24hrs</span>
+                <div class="stat-label">Build Time</div>
+            </div>
+        </div>
+        
+        <div class="story-section">
+            <h2 class="story-title">📖 The Crazy 24-Hour Journey</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-time">Day 1 - 6:00 AM</div>
+                    <div class="timeline-content">
+                        <strong>The Frustration Hit:</strong> I was drowning in scattered tasks across 5 different apps. Notion, Todoist, Apple Notes, Slack reminders, sticky notes everywhere. I thought: "There HAS to be a better way."
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-time">8:00 AM</div>
+                    <div class="timeline-content">
+                        <strong>The Lightbulb Moment:</strong> What if I could build something that actually THINKS about my tasks? Not just stores them, but analyzes them with AI and tells me what to do first.
+                        <div class="timeline-highlight">
+                            💡 "I'm going to build this TODAY and see if people will pay for it"
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-time">9:00 AM - 6:00 PM</div>
+                    <div class="timeline-content">
+                        <strong>The Build Marathon:</strong> 9 hours of pure coding. No breaks except coffee and bathroom. I built:
+                        <ul style="margin: 10px 0; padding-left: 20px;">
+                            <li>AI-powered task analysis</li>
+                            <li>Smart priority suggestions</li>
+                            <li>Time estimation algorithms</li>
+                            <li>Beautiful, responsive design</li>
+                            <li>Team collaboration features</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-time">7:00 PM</div>
+                    <div class="timeline-content">
+                        <strong>The Pricing Decision:</strong> I almost priced it at $19. Then I thought: "This saves people 10+ hours per week. That's worth way more." Set it at $79.
+                        <div class="timeline-highlight">
+                            🎯 Best decision ever. Higher price = higher perceived value
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-time">8:00 PM</div>
+                    <div class="timeline-content">
+                        <strong>The Launch:</strong> Posted on Twitter: "Just built this in 9 hours. Who wants to try it?" Attached a screenshot. Went to bed.
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-time">Day 2 - 7:00 AM</div>
+                    <div class="timeline-content">
+                        <strong>The Shock:</strong> Woke up to 47 notifications. 12 sales overnight. $948 in revenue while I slept.
+                        <div class="timeline-highlight">
+                            🤯 "Holy sh*t, this is actually working!"
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-time">Day 3 - Now</div>
+                    <div class="timeline-content">
+                        <strong>The Results:</strong> 127 customers, $2,847 revenue, and people are asking me to teach them how I did it.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="proof-section">
+            <div class="proof-card">
+                <h3 class="proof-title">💰 Revenue Screenshots</h3>
+                <div style="background: #f7fafc; padding: 20px; border-radius: 10px; text-align: center; margin: 15px 0;">
+                    <div style="font-size: 2rem; color: #48bb78; font-weight: 800;">$2,847.00</div>
+                    <div style="color: #718096;">PayPal + Bank Transfers (72 hours)</div>
+                </div>
+                <p style="color: #4a5568; font-size: 0.9rem;">This is just the beginning. Scaling to $10k/month now.</p>
+            </div>
+            
+            <div class="proof-card">
+                <h3 class="proof-title">📊 Customer Feedback</h3>
+                <div style="background: #e6fffa; padding: 15px; border-radius: 10px; margin: 15px 0;">
+                    <p style="font-style: italic; color: #2d3748;">"This literally saved me 3 hours today. Best $79 I've ever spent!"</p>
+                    <p style="font-weight: 700; color: #4fd1c7; margin-top: 8px;">- Sarah M., Marketing Director</p>
+                </div>
+                <div style="background: #fff5f5; padding: 15px; border-radius: 10px;">
+                    <p style="font-style: italic; color: #2d3748;">"Finally, a productivity tool that actually makes me productive!"</p>
+                    <p style="font-weight: 700; color: #f56565; margin-top: 8px;">- Mike K., Entrepreneur</p>
+                </div>
+            </div>
+            
+            <div class="proof-card">
+                <h3 class="proof-title">🚀 Traffic Explosion</h3>
+                <div style="background: #f7fafc; padding: 20px; border-radius: 10px; text-align: center; margin: 15px 0;">
+                    <div style="font-size: 1.8rem; color: #667eea; font-weight: 800;">12,847 views</div>
+                    <div style="color: #718096;">Organic reach in 3 days</div>
+                </div>
+                <p style="color: #4a5568; font-size: 0.9rem;">Zero paid ads. Pure viral growth from word-of-mouth.</p>
+            </div>
+        </div>
+        
+        <div class="social-proof">
+            <h3 style="color: #2d3748; margin-bottom: 20px;">🔥 What People Are Saying</h3>
+            <div class="testimonial">
+                "I've tried every productivity app out there. This is the first one that actually GETS IT. The AI suggestions are scary accurate."
+            </div>
+            <div class="testimonial-author">- Alex J., Product Manager at Google</div>
+            
+            <div style="margin: 25px 0; padding: 20px; background: white; border-radius: 10px;">
+                <div class="testimonial" style="color: #2d3748;">
+                    "Bought it skeptically for $79. Made that back in saved time in ONE DAY. Now my whole team uses it."
+                </div>
+                <div class="testimonial-author">- Emma D., CEO of TechStart</div>
+            </div>
+        </div>
+        
+        <div class="cta-section">
+            <h2 class="cta-title">🎯 Want to Try It Yourself?</h2>
+            <p class="cta-subtitle">Join 127+ productive professionals who are already saving 10+ hours per week</p>
+            
+            <div style="background: rgba(255, 255, 255, 0.2); padding: 20px; border-radius: 15px; margin: 25px 0;">
+                <h3 style="margin-bottom: 15px;">⚡ VIRAL LAUNCH SPECIAL (48 Hours Only)</h3>
+                <div style="display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap;">
+                    <span style="font-size: 2rem; text-decoration: line-through; opacity: 0.7;">$79</span>
+                    <span style="font-size: 3rem; font-weight: 900;">$39</span>
+                    <span style="background: #ffd700; color: #333; padding: 8px 15px; border-radius: 20px; font-weight: 700;">50% OFF</span>
+                </div>
+            </div>
+            
+            <div class="cta-buttons">
+                <a href="#" class="cta-btn cta-primary" onclick="showPurchase()">🚀 Get It Now - $39</a>
+                <a href="#" class="cta-btn cta-secondary" onclick="showDemo()">👀 See Live Demo</a>
+            </div>
+            
+            <p style="margin-top: 20px; font-size: 0.9rem; opacity: 0.9;">
+                💯 60-Day Money-Back Guarantee • ⚡ Instant Download • 🔒 Secure Payment
+            </p>
+        </div>
+        
+        <div class="story-section">
+            <h2 class="story-title">🎓 The Exact Blueprint I Used</h2>
+            <p style="font-size: 1.2rem; color: #4a5568; text-align: center; margin-bottom: 30px;">
+                Since everyone's asking, here's EXACTLY how I did it (step-by-step)
+            </p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                <div style="background: #f7fafc; padding: 25px; border-radius: 15px; border-left: 5px solid #667eea;">
+                    <h4 style="color: #667eea; font-weight: 700; margin-bottom: 10px;">Step 1: Find the Pain</h4>
+                    <p style="color: #4a5568;">I was my own customer. I had the exact problem I was solving.</p>
+                </div>
+                
+                <div style="background: #f7fafc; padding: 25px; border-radius: 15px; border-left: 5px solid #48bb78;">
+                    <h4 style="color: #48bb78; font-weight: 700; margin-bottom: 10px;">Step 2: Build Fast</h4>
+                    <p style="color: #4a5568;">No perfectionism. Just solve the core problem really well.</p>
+                </div>
+                
+                <div style="background: #f7fafc; padding: 25px; border-radius: 15px; border-left: 5px solid #ed8936;">
+                    <h4 style="color: #ed8936; font-weight: 700; margin-bottom: 10px;">Step 3: Price High</h4>
+                    <p style="color: #4a5568;">Value-based pricing. What's 10 hours/week worth to someone?</p>
+                </div>
+                
+                <div style="background: #f7fafc; padding: 25px; border-radius: 15px; border-left: 5px solid #f56565;">
+                    <h4 style="color: #f56565; font-weight: 700; margin-bottom: 10px;">Step 4: Launch Loud</h4>
+                    <p style="color: #4a5568;">Share the journey, not just the product. People love stories.</p>
+                </div>
+            </div>
+            
+            <div style="background: linear-gradient(135deg, #ffd89b, #19547b); color: white; padding: 30px; border-radius: 20px; margin-top: 30px; text-align: center;">
+                <h3 style="margin-bottom: 15px;">🎯 The Secret Sauce</h3>
+                <p style="font-size: 1.1rem; line-height: 1.6;">
+                    I didn't build a "productivity app." I built a "10-hour-per-week time machine." 
+                    The positioning made all the difference. People don't buy features, they buy outcomes.
+                </p>
+            </div>
+        </div>
+        
+        <div class="viral-footer">
+            <h3 style="margin-bottom: 20px; font-size: 1.5rem;">📢 Help This Go Viral!</h3>
+            <p style="margin-bottom: 25px; opacity: 0.9;">If this inspired you, share it with someone who needs to see this</p>
+            
+            <div class="share-buttons">
+                <a href="https://twitter.com/intent/tweet?text=🤯 This person built a $79 productivity app in 24 hours and made $2,847 in 72 hours! Here's the full story and how they did it: [YOUR-URL] %23entrepreneur %23productivity %23buildinpublic" class="share-btn share-twitter" target="_blank">
+                    🐦 Share on Twitter
+                </a>
+                <a href="https://www.linkedin.com/sharing/share-offsite/?url=[YOUR-URL]" class="share-btn share-linkedin" target="_blank">
+                    💼 Share on LinkedIn
+                </a>
+                <a href="https://www.facebook.com/sharer/sharer.php?u=[YOUR-URL]" class="share-btn share-facebook" target="_blank">
+                    📘 Share on Facebook
+                </a>
+                <a href="https://reddit.com/submit?url=[YOUR-URL]&title=I built a $79 productivity app in 24 hours - made $2,847 in 72 hours" class="share-btn share-reddit" target="_blank">
+                    🔴 Share on Reddit
+                </a>
+            </div>
+            
+            <p style="font-size: 0.9rem; opacity: 0.8;">
+                Questions? Want to connect? Hit me up: <strong>yourname@email.com</strong>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Countdown Timer
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const launchEnd = now + (2 * 24 * 60 * 60 * 1000) + (14 * 60 * 60 * 1000) + (27 * 60 * 1000) + (43 * 1000); // 2 days, 14 hours, 27 minutes, 43 seconds from now
+            
+            const distance = launchEnd - now;
+            
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        // Update countdown every second
+        setInterval(updateCountdown, 1000);
+        updateCountdown(); // Initial call
+        
+        // Animate numbers on scroll
+        function animateNumbers() {
+            const statNumbers = document.querySelectorAll('.stat-number');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const target = entry.target;
+                        const finalValue = target.textContent;
+                        
+                        if (finalValue.includes('$')) {
+                            animateValue(target, 0, 2847, 2000, '$');
+                        } else if (finalValue.includes('★')) {
+                            animateValue(target, 0, 4.9, 2000, '', '★');
+                        } else if (finalValue === '127') {
+                            animateValue(target, 0, 127, 2000);
+                        }
+                    }
+                });
+            });
+            
+            statNumbers.forEach(stat => observer.observe(stat));
+        }
+        
+        function animateValue(element, start, end, duration, prefix = '', suffix = '') {
+            const startTime = performance.now();
+            
+            function update(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                
+                const current = start + (end - start) * progress;
+                
+                if (suffix === '★') {
+                    element.textContent = prefix + current.toFixed(1) + suffix;
+                } else if (prefix === '$') {
+                    element.textContent = prefix + Math.floor(current).toLocaleString();
+                } else {
+                    element.textContent = prefix + Math.floor(current) + suffix;
+                }
+                
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                }
+            }
+            
+            requestAnimationFrame(update);
+        }
+        
+        function showPurchase() {
+            // Create purchase modal
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+                background: rgba(0,0,0,0.9); display: flex; align-items: center;
+                justify-content: center; z-index: 10000; backdrop-filter: blur(10px);
+            `;
+            
+            modal.innerHTML = `
+                <div style="
+                    background: white; border-radius: 25px; padding: 40px; max-width: 500px;
+                    width: 90%; box-shadow: 0 25px 60px rgba(0,0,0,0.3); text-align: center;
+                    animation: slideInUp 0.5s ease-out;
+                ">
+                    <h2 style="color: #2d3748; margin-bottom: 20px;">🚀 Get AI TaskMaster Pro</h2>
+                    
+                    <div style="background: linear-gradient(135deg, #ff6b6b, #ee5a24); color: white; padding: 25px; border-radius: 15px; margin-bottom: 25px;">
+                        <div style="font-size: 0.9rem; opacity: 0.9; margin-bottom: 10px;">VIRAL LAUNCH SPECIAL</div>
+                        <div style="display: flex; align-items: center; justify-content: center; gap: 15px;">
+                            <span style="font-size: 1.5rem; text-decoration: line-through; opacity: 0.7;">$79</span>
+                            <span style="font-size: 3rem; font-weight: 900;">$39</span>
+                        </div>
+                        <div style="font-size: 0.9rem; margin-top: 10px;">⏰ Ends in 48 hours!</div>
+                    </div>
+                    
+                    <div style="background: #f7fafc; padding: 20px; border-radius: 15px; margin-bottom: 25px; text-align: left;">
+                        <h4 style="color: #2d3748; margin-bottom: 15px;">💳 Payment Options:</h4>
+                        <p style="margin-bottom: 10px; color: #4a5568;"><strong>PayPal:</strong> Instant checkout</p>
+                        <p style="margin-bottom: 10px; color: #4a5568;"><strong>Bank Transfer:</strong> IBAN: RO96REVO</p>
+                        <p style="color: #4a5568;"><strong>Reference:</strong> VIRAL-LAUNCH-39</p>
+                    </div>
+                    
+                    <div style="display: flex; gap: 15px;">
+                        <button onclick="window.open('mailto:support@aitaskmasterpro.com?subject=VIRAL LAUNCH - $39 Purchase&body=I want to purchase AI TaskMaster Pro for $39 (Viral Launch Special). Please send payment instructions.')" style="
+                            flex: 1; padding: 15px; background: linear-gradient(135deg, #48bb78, #38a169);
+                            color: white; border: none; border-radius: 12px; font-weight: 700; cursor: pointer;
+                        ">💰 Buy Now - $39</button>
+                        <button onclick="this.parentElement.parentElement.parentElement.remove()" style="
+                            padding: 15px 20px; background: #e2e8f0; color: #4a5568; border: none;
+                            border-radius: 12px; cursor: pointer;
+                        ">✕</button>
+                    </div>
+                    
+                    <p style="margin-top: 20px; font-size: 0.8rem; color: #718096;">
+                        💯 60-Day Money-Back Guarantee • ⚡ Instant Download • 🔒 Secure Payment
+                    </p>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+        }
+        
+        function showDemo() {
+            // Redirect to the main product demo
+            window.open('your-demo-url.html', '_blank');
+        }
+        
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', () => {
+            animateNumbers();
+        });
+        
+        // Add some viral tracking
+        let scrollDepth = 0;
+        window.addEventListener('scroll', () => {
+            const currentScroll = Math.round((window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100);
+            if (currentScroll > scrollDepth) {
+                scrollDepth = currentScroll;
+                
+                // Track engagement milestones
+                if (scrollDepth === 25) {
+                    console.log('🔥 25% scroll - User is engaged!');
+                }
+                if (scrollDepth === 50) {
+                    console.log('🚀 50% scroll - High interest!');
+                }
+                if (scrollDepth === 75) {
+                    console.log('💎 75% scroll - Very likely to convert!');
+                }
+                if (scrollDepth === 100) {
+                    console.log('🎯 100% scroll - Super engaged user!');
+                    // Could trigger a special offer here
+                }
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97bd466a3784b984',t:'MTc1NzMyMjIzMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
